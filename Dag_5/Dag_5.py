@@ -34,31 +34,38 @@ def calc(i, value):
         value = saved
     return value
 
-getallen = set()
-new = 0
-value = 0
-print(calc("10000", 0))
+# getallen = set()
+# value = 0
 
-for i in seperated:
-    x = calc(i, value)
-    if x != 0:
-        getallen.add(x)
-        for j in seperated:
-            y = calc(j, x)
-            getallen.add(y)
-            for h in seperated:
-                z = calc(h, y)
-                getallen.add(z)
+# for i in seperated:
+#     x = calc(i, value)
+#     if x != 0:
+#         getallen.add(x)
+#         for j in seperated:
+#             y = calc(j, x)
+#             getallen.add(y)
+#             for h in seperated:
+#                 z = calc(h, y)
+#                 getallen.add(z)
 
-while 
+# dag_5_b
+getallen = set([0])
+nieuwe_getallen = set([0])
+while nieuwe_getallen != set():
+    oude_getallen = nieuwe_getallen
+    nieuwe_getallen = set()
+    for getal in oude_getallen:
+        for i in seperated:
+            nieuwe_getallen.add(calc(i, getal))
+    nieuwe_getallen = nieuwe_getallen.difference(getallen)
+    getallen = getallen.union(nieuwe_getallen)
+    print(len(getallen))
 
 
+print(sum(getallen))
 
-
-#print(getallen)
-
-einde = 0
-for i in getallen:
-    einde += i
-print(einde)
+# einde = 0
+# for i in getallen:
+#     einde += i
+# print(einde)
 #print(f"{i} = {calc(i)}")
