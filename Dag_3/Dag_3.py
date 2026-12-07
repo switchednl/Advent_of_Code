@@ -1,11 +1,22 @@
 with open("Dag_3/data.txt") as f:
-    map = f.read().rstrip()
+    grid = [list(line.rstrip()) for line in f]
 
-grid = []
-for i in map:
-    y = 0
-    print(i)
-    grid.append([y][i])
-    if i == "\n":
-        y += 1
-print(grid)
+one = -1
+two = -1
+x = 0
+y = 0
+z = 0
+for j in range(len(grid)):
+    for i in grid[x]:
+        if i == "#":
+            one = y
+        y +=1
+        for h in grid[x]:
+            if h == "#" and z != y:
+                two = h
+
+
+        print(i)
+    x += 1
+
+#print(grid)
